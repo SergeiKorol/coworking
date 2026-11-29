@@ -48,10 +48,22 @@ def create_app(config_name: str | None = None) -> Flask:
 
     @flask_app.context_processor
     def inject_site_content() -> dict[str, str]:
-        """Expose contact details to public templates."""
+        """Expose contact details and absolute static URLs to templates."""
+        from flask import url_for
+
+        def external_static(filename: str) -> str:
+            """
+            Build an absolute URL for static assets.
+
+            Mobile browsers (especially inline SVG) resolve relative
+            ``/static/...`` paths unreliably; full URLs load consistently.
+            """
+            return url_for("static", filename=filename, _external=True)
+
         return {
             "site_address": flask_app.config["SITE_ADDRESS"],
             "site_phone": flask_app.config["SITE_PHONE"],
+            "external_static": external_static,
         }
 
     import app.models  # noqa: F401

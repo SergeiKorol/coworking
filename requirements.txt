@@ -1,7 +1,19 @@
+# --- Web ---
 Flask>=3.0,<4
+
+# --- Database ---
 Flask-SQLAlchemy>=3.1,<4
+SQLAlchemy>=2.0,<3
 Flask-Migrate>=4.0,<5
+alembic>=1.13,<2
+
+# --- Forms (WTForms импортируется в app.blueprints.forms) ---
 Flask-WTF>=1.2,<2
+WTForms>=3.1,<4
+
+# --- Configuration ---
 python-dotenv>=1.0,<2
 tzdata>=2024.1
+
+# --- Production WSGI (Amvera) ---
 gunicorn>=22.0,<24

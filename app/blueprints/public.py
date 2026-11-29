@@ -69,7 +69,9 @@ def availability():
         meeting_hotspot=MEETING_TABLE_HOTSPOT,
         floor_plan_viewbox_width=FLOOR_PLAN_VIEWBOX_WIDTH,
         floor_plan_viewbox_height=FLOOR_PLAN_VIEWBOX_HEIGHT,
-        floor_plan_image_url=url_for("static", filename="images/floor_plan.png"),
+        floor_plan_image_url=url_for(
+            "static", filename="images/floor_plan.png", _external=True
+        ),
         min_selectable_date=today,
         max_selectable_date=last_date,
         availability_base_url=url_for("public.availability"),

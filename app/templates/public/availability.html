@@ -1,5 +1,8 @@
 {% extends "public/base_public.html" %}
 {% block title %}Занятость — Коворкинг{% endblock %}
+{% block head_extra %}
+<link rel="preload" as="image" href="{{ floor_plan_image_url }}" fetchpriority="high">
+{% endblock %}
 {% block content %}
 <h1 class="availability-heading">Занятость на {{ selected_date.strftime('%d.%m.%Y') }}</h1>
 

@@ -247,4 +247,17 @@
     gap: 0.75rem;
     width: 100%;
   }
+
+  .availability-date-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .availability-date-toolbar__strip {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .availability-calendar-trigger {
+    margin-left: auto;
+  }
 }
