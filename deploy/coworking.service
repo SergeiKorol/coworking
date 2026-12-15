@@ -1,0 +1,23 @@
+[Unit]
+Description=Coworking public site (gunicorn)
+After=network.target
+
+[Service]
+User=deploy
+Group=deploy
+WorkingDirectory=/var/www/coworking
+EnvironmentFile=/var/www/coworking/.env
+Environment=FLASK_APP=wsgi.py
+ExecStart=/var/www/coworking/.venv/bin/gunicorn \
+  --workers 2 \
+  --bind 127.0.0.1:5000 \
+  --timeout 60 \
+  --access-logfile - \
+  --error-logfile - \
+  --log-level info \
+  wsgi:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

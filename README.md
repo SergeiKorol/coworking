@@ -84,6 +84,10 @@ pytest -v
 
 Если 502/503: убедитесь, что gunicorn слушает `0.0.0.0` и `containerPort` совпадает с портом в `--bind` (см. [FAQ Amvera](https://docs.amvera.ru/general/FAQ/502-503-error.html)).
 
+## VPS (wolkcoworking.ru)
+
+Пошагово: [docs/deploy-vps.md](docs/deploy-vps.md) — bootstrap, nginx, HTTPS, **автодеплой** при push в `main` (`.github/workflows/deploy-vps.yml`).
+
 ## Перенос на платный хостинг
 
 Замените `DATABASE_URL` (например PostgreSQL), выполните миграции, обновите WSGI и секреты.
